@@ -1,5 +1,3 @@
-library genuis;
-
 import 'package:build/build.dart';
 import 'package:genuis/src/config/config.dart';
 import 'package:genuis/src/config/parser/config_parser.dart';
