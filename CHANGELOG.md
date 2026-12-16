@@ -1,3 +1,7 @@
+## 0.3.1
+
+* New: Allow `build` 5.0.0
+
 ## 0.3.0
 
 * BREAKING: Chang default `class_type` to `getter`
