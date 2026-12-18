@@ -44,9 +44,11 @@ class GetterModuleWriter {
                 ),
             ],
           ),
-          redirect: [
-            for (final f in root.nodes) '_${f.name} = ${f.name}',
-          ].join(', ').code,
+          redirect: root.nodes.isNotEmpty
+              ? [
+                  for (final f in root.nodes) '_${f.name} = ${f.name}',
+                ].join(', ').code
+              : null,
         ),
         // lerp method
         MethodCode.lerpMethod(className, [

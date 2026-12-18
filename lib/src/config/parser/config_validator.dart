@@ -102,8 +102,8 @@ class ConfigValidator {
   }
 
   void _validateTokenUsePackage(TokenConfig token) {
-    if (token.usePackage && token.type != ElementType.font) {
-      throw const ConfigValidationException('only font token supports "use_package: true"');
+    if (token.usePackage && token.type != ElementType.font && token.type != ElementType.asset) {
+      throw const ConfigValidationException('only font/asset token supports "use_package: true"');
     }
   }
 
@@ -156,8 +156,8 @@ class ConfigValidator {
   }
 
   void _validateModuleUsePackage(ModuleConfig module) {
-    if (module.usePackage && module.type != ElementType.font) {
-      throw const ConfigValidationException('only font module supports "use_package: true"');
+    if (module.usePackage && module.type != ElementType.font && module.type != ElementType.asset) {
+      throw const ConfigValidationException('only font/asset module supports "use_package: true"');
     }
   }
 

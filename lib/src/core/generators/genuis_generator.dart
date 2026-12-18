@@ -61,15 +61,17 @@ class GenuisGenerator extends FileGenerator {
       TokensGenerator(token: token).generate(buffer);
     }
 
-    if (Config.it.classType == GenuisClassType.themeExtension ||
-        Config.it.classType == GenuisClassType.getter) {
-      BuildContextExtensionGenerator(modules: modules).generate(buffer);
-    }
+    if (modules.isNotEmpty) {
+      if (Config.it.classType == GenuisClassType.themeExtension ||
+          Config.it.classType == GenuisClassType.getter) {
+        BuildContextExtensionGenerator(modules: modules).generate(buffer);
+      }
 
-    MainClassGenerator(
-      modules: modules,
-      tokens: tokens,
-    ).generate(buffer);
+      MainClassGenerator(
+        modules: modules,
+        tokens: tokens,
+      ).generate(buffer);
+    }
 
     return buffer.toString();
   }

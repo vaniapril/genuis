@@ -44,6 +44,7 @@ abstract class ConfigParser {
     final fieldName = _get<String>(map, 'field_name') ?? Defaults.fieldName;
     final baseTheme = _get<String>(map, 'base_theme') ?? Defaults.baseTheme;
     final postfix = _get<String>(map, 'postfix') ?? Defaults.postfix;
+    final useMaterialUi = _get<bool>(map, 'use_material_ui') ?? Defaults.useMaterialUi;
 
     final tokens =
         _getList<YamlMap>(map, 'tokens')?.map((e) {
@@ -112,6 +113,7 @@ abstract class ConfigParser {
       fieldName: fieldName,
       baseTheme: baseTheme,
       postfix: postfix,
+      useMaterialUi: useMaterialUi,
       tokens: tokens,
       modules: modules,
     );
