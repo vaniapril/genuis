@@ -318,8 +318,17 @@ class ValueParser {
   Value _parseAsset(List<String> args) {
     if (args.length != 1) throw ParserValueArgsException(args, 'asset');
 
+    final pathValue = path + args[0];
+
+    if (package != null) {
+      return StringValue(
+        value:
+            'packages/$package/${pathValue.startsWith('lib/') ? pathValue.substring(4) : pathValue}',
+      );
+    }
+
     return StringValue(
-      value: path + args[0],
+      value: pathValue,
     );
   }
 }

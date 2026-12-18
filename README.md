@@ -957,6 +957,7 @@ dart_line_length: 100
 class_name: UI
 field_name: ui
 postfix: null
+use_material_ui: false
 
 tokens:
   - <token_name>:
@@ -1173,6 +1174,11 @@ _default: `null`_
 
 Specifies the postfix for generated theme classes.
 
+#### use_material_ui
+_default: `false`_
+
+Specifies whether generated files use `material_ui` instead of the deprecated `flutter/material` import.
+
 ### Tokens configuration 
 
 #### type
@@ -1231,7 +1237,7 @@ Specifies the name of the field used to get the value from the [enum token](#cla
 #### use_package
 _default: false_
 
-Specifies the use of a package name in element declarations. Only for [font](#font) token type.
+Specifies the use of a package name in element declarations. Only for [font](#font) and [asset](#asset) token type.
 
 ### Modules configuration 
 
@@ -1338,7 +1344,7 @@ Specifies the name of class returned by the additional getter instead of record.
 #### use_package
 _default: false_
 
-Specifies the use of a package name in element declarations. Only for [font](#font) module type.
+Specifies the use of a package name in element declarations. Only for [font](#font) and [asset](#asset) module type.
 
 [build_runner]: https://pub.dev/packages/build_runner
 [flutter_inset_shadow]: https://pub.dev/packages/flutter_inset_shadow
