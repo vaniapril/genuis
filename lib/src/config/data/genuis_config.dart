@@ -14,6 +14,7 @@ class GenuisConfig {
   final String className;
   final String fieldName;
   final String postfix;
+  final bool useMaterialUi;
 
   final List<TokenConfig> tokens;
   final List<ModuleConfig> modules;
@@ -31,6 +32,7 @@ class GenuisConfig {
     required this.postfix,
     required this.tokens,
     required this.modules,
+    required this.useMaterialUi,
   });
 
   late final List<String> themeNames = themes.map((e) => e.asName).toList();

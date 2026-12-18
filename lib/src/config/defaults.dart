@@ -18,6 +18,7 @@ abstract class Defaults {
   static const fieldName = 'ui';
   static const baseTheme = 'base';
   static const postfix = '';
+  static const useMaterialUi = false;
   //Module Config
   static const moduleType = ElementType.asset;
   static const moduleColor = false;
