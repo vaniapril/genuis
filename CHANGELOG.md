@@ -1,10 +1,17 @@
+## 0.3.2
+
+* New: Add `use_material_ui` flag
+* Upd: Allow `use_package` flag for `asset` type
+* Fix: Generate `module`-classes and extensions only when modules exist
+* Fix: Escapes backslash, single quote, dollar sign, and control characters
+
 ## 0.3.1
 
 * New: Allow `build` 5.0.0
 
 ## 0.3.0
 
-* BREAKING: Chang default `class_type` to `getter`
+* BREAKING: Change default `class_type` to `getter`
 * BREAKING: Remove `color_record_class_name` module config
 * BREAKING: Disable `.xml` file support
 * BREAKING: Remove the ability to use an element from the colored `font` module without selecting a color
@@ -34,13 +41,13 @@
 ## 0.2.2
 
 * Upd: Update colored code writer
-* FIx: Some comments
+* Fix: Some comments
 
 ## 0.2.1
 
 * Upd: Add `getter` class type description to README
 * Upd: Add note about single file build feature to README
-* FIx: Some README fixes
+* Fix: Some README fixes
 
 ## 0.2.0
 
