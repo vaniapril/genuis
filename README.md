@@ -2,6 +2,7 @@
 
 > [!IMPORTANT]  
 > #### Upcoming BREAKING changes
+> - Switch to a standalone CLI tool, independent of the `build_runner`
 > - Errors will now be raised for unused parameters in `genuis.yaml` config
 > - `theme_extension` and `interface` class types will be removed
 > - `class_types` config property will be removed
