@@ -14,5 +14,15 @@ class StringValue extends Value {
   Set<String> get imports => {};
 
   @override
-  String toString() => "'$value'";
+  String toString() => "'$_escaped'";
+
+  String get _escaped => value
+      .replaceAll('\\', '\\\\')
+      .replaceAll("'", "\\'")
+      .replaceAll('\$', '\\\$')
+      .replaceAll('\n', '\\n')
+      .replaceAll('\r', '\\r')
+      .replaceAll('\t', '\\t')
+      .replaceAll('\b', '\\b')
+      .replaceAll('\f', '\\f');
 }
