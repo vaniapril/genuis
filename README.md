@@ -1236,7 +1236,7 @@ _default: `value`_
 Specifies the name of the field used to get the value from the [enum token](#class_type-1).
 
 #### use_package
-_default: false_
+_default: `false`_
 
 Specifies the use of a package name in element declarations. Only for [font](#font) and [asset](#asset) token type.
 
@@ -1343,7 +1343,7 @@ Specifies the name of class returned by the additional getter instead of record.
 - If not specified, the record `(ElementType, Color)` will be used.
 
 #### use_package
-_default: false_
+_default: `false`_
 
 Specifies the use of a package name in element declarations. Only for [font](#font) and [asset](#asset) module type.
 
