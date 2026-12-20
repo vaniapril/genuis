@@ -48,6 +48,6 @@ class ModuleGenerator {
       }
     }
 
-    const ModuleWriter().write(buffer, module.rootClass);
+    ModuleWriter(module: module).write(buffer, module.rootClass);
   }
 }
