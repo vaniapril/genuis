@@ -1,5 +1,4 @@
 import 'package:genuis/src/config/config.dart';
-import 'package:genuis/src/config/types/genuis_class_type.dart';
 import 'package:genuis/src/core/generators/file_generator.dart';
 import 'package:genuis/src/core/generators/generator_parts/build_context_extension_generator.dart';
 import 'package:genuis/src/core/generators/generator_parts/main_class_generator.dart';
@@ -25,9 +24,7 @@ class GenuisGenerator extends FileGenerator {
   @override
   String generate() {
     final imports = {
-      if (Config.it.classType == GenuisClassType.themeExtension ||
-          Config.it.classType == GenuisClassType.getter)
-        Imports.material,
+      Imports.material,
     };
 
     for (final module in modules) {
@@ -62,10 +59,7 @@ class GenuisGenerator extends FileGenerator {
     }
 
     if (modules.isNotEmpty) {
-      if (Config.it.classType == GenuisClassType.themeExtension ||
-          Config.it.classType == GenuisClassType.getter) {
-        BuildContextExtensionGenerator(modules: modules).generate(buffer);
-      }
+      BuildContextExtensionGenerator(modules: modules).generate(buffer);
 
       MainClassGenerator(
         modules: modules,

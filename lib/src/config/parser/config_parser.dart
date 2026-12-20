@@ -5,7 +5,6 @@ import 'package:genuis/src/config/data/module_config.dart';
 import 'package:genuis/src/config/parser/config_validator.dart';
 import 'package:genuis/src/config/data/token_config.dart';
 import 'package:genuis/src/config/types/element_type.dart';
-import 'package:genuis/src/config/types/genuis_class_type.dart';
 import 'package:genuis/src/config/types/token_class_type.dart';
 import 'package:genuis/src/config/defaults.dart';
 import 'package:genuis/src/utils/exceptions.dart';
@@ -38,7 +37,6 @@ abstract class ConfigParser {
     final assetsPath = _get<String>(map, 'assets_path')?.asFolderPath ?? Defaults.assetsPath;
     final outputPath = _get<String>(map, 'output_path')?.asFolderPath ?? Defaults.outputPath;
     final themes = _getList<String>(map, 'themes') ?? Defaults.themes;
-    final classType = _getType(map, 'class_type', GenuisClassType.tryParse) ?? Defaults.classType;
     final dartLineLength = _get<int>(map, 'dart_line_length') ?? Defaults.dartLineLength;
     final className = _get<String>(map, 'class_name') ?? Defaults.className;
     final fieldName = _get<String>(map, 'field_name') ?? Defaults.fieldName;
@@ -107,7 +105,6 @@ abstract class ConfigParser {
       assetsPath: assetsPath,
       outputPath: outputPath,
       themes: themes,
-      classType: classType,
       dartLineLength: dartLineLength,
       className: className,
       fieldName: fieldName,

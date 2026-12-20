@@ -10,8 +10,8 @@ import 'package:genuis/src/core/writers/code/param_code.dart';
 import 'package:genuis/src/core/writers/code/params_code.dart';
 import 'package:genuis/src/utils/string_extension.dart';
 
-class GetterModuleWriter {
-  const GetterModuleWriter();
+class ModuleWriter {
+  const ModuleWriter();
 
   void writeMainClass(StringBuffer buffer, Class root) {
     final className = root.type;

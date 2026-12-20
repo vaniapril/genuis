@@ -4,7 +4,6 @@ themes:
   - light_test
   - dark_test
 base_theme: base_test
-class_type: theme_extension
 class_name: UITest
 field_name: uiTest
 postfix: PostfixTest
