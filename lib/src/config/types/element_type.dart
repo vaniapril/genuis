@@ -6,7 +6,8 @@ enum ElementType {
   shadow,
   number,
   string,
-  gradient;
+  gradient,
+  alignment;
 
   static ElementType? tryParse(String value) {
     return switch (value) {
@@ -18,6 +19,7 @@ enum ElementType {
       'number' => ElementType.number,
       'string' => ElementType.string,
       'gradient' => ElementType.gradient,
+      'alignment' => ElementType.alignment,
       _ => null,
     };
   }

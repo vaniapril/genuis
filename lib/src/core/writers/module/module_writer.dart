@@ -1,6 +1,9 @@
 import 'package:genuis/src/config/config.dart';
+import 'package:genuis/src/config/types/token_class_type.dart';
 import 'package:genuis/src/core/models/code/code_entities/code_entity.dart';
 import 'package:genuis/src/core/models/code/values/colored_value.dart';
+import 'package:genuis/src/core/models/code/values/token_value.dart';
+import 'package:genuis/src/core/models/module.dart';
 import 'package:genuis/src/core/writers/code/class_code.dart';
 import 'package:genuis/src/core/writers/code/code.dart';
 import 'package:genuis/src/core/writers/code/constructor_code.dart';
@@ -10,8 +13,10 @@ import 'package:genuis/src/core/writers/code/param_code.dart';
 import 'package:genuis/src/core/writers/code/params_code.dart';
 import 'package:genuis/src/utils/string_extension.dart';
 
-class GetterModuleWriter {
-  const GetterModuleWriter();
+class ModuleWriter {
+  final Module? module;
+
+  const ModuleWriter({this.module});
 
   void writeMainClass(StringBuffer buffer, Class root) {
     final className = root.type;
@@ -100,10 +105,15 @@ class GetterModuleWriter {
         return MapEntry(k, v is ColoredValue ? v.innerValue : v);
       });
 
+      final value = values.values.first;
+      final valueType = module?.config.tokenClassType == TokenClassType.enum_ && value is TokenValue
+          ? value.tokenType
+          : value.type;
+
       return Field(
         name: e.name,
         path: e.path,
-        valueType: values.values.first.type,
+        valueType: valueType,
         values: values,
       );
     });

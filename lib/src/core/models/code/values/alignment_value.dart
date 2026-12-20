@@ -12,7 +12,7 @@ class AlignmentValue extends Value {
   });
 
   @override
-  String get type => 'ImageFilter';
+  String get type => 'Alignment';
 
   @override
   Set<String> get imports => {

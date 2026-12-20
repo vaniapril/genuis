@@ -1,3 +1,11 @@
+## 0.4.0
+
+* BREAKING: Remove `theme_extension` and `interface` class types
+* BREAKING: Remove `class_type` config property
+* BREAKING: Change `gradient` module type from `LinearGradient` to `List<Color>`
+* New: Add `alignment` type support to modules and tokens
+* Fix: Fix `enum` token generation for modules
+
 ## 0.3.2
 
 * New: Add `use_material_ui` flag

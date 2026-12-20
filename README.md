@@ -3,9 +3,7 @@
 > [!IMPORTANT]  
 > #### Upcoming BREAKING changes
 > - Switch to a standalone CLI tool, independent of the `build_runner`
-> - Errors will now be raised for unused parameters in `genuis.yaml` config
-> - `theme_extension` and `interface` class types will be removed
-> - `class_types` config property will be removed
+> - Errors will be raised for unused parameters in `genuis.yaml` config
 
 # Example
 
@@ -44,7 +42,9 @@ class MyWidget extends StatelessWidget {
         // Gradient
         DecoratedBox(
           decoration: BoxDecoration(
-            gradient: ui.gradients.background,
+            gradient: LinearGradient(
+              colors: ui.gradients.background,
+            ),
           ),
         ),
         // Blur
@@ -513,6 +513,7 @@ The following types of modules and tokens are supported:
 - [font](#font)
 - [shadow](#shadow)
 - [gradient](#gradient)
+- [alignment](#alignment)
 - [number](#number)
 - [blur](#number)
 - [string](#string)
@@ -660,46 +661,65 @@ ui.shadows.banner
 ```
 
 ### gradient
-_value type: LinearGradient_
+_value type: List<Color>_
 
-The value of an element with the [`gradient`](#gradient) type is a `LinearGradient` specified with one of the following patterns:
+The value of an element with the [`gradient`](#gradient) type is a `List<Color>` specified with one of the following patterns:
 
 ```
-"<begin_alignment> <end_alignment> <list of colors>"
+"<list of colors>"
 ```
-```
-"<begin_x> <begin_y> <end_x> <end_y> <list of colors>"
-```
+
 For example, for the `gradients` [module](#modules) with the file `assets/gradients/gradients.json`:
 
 ```json
 {
-    "background": "top_right bottom_left #FF0000 #00FF00",
-    "scene": "0.2 0.4 0.6 0.8 #DD0000 #00DD00 #0000DD"
+    "background": "#FF0000 #00FF00",
+    "scene": "#DD0000 #00DD00 #0000DD"
 }
 ```
 The result of the following calls will be:
 ```dart 
-// LinearGradient(
-//   begin: Alignment.topRight,
-//   end: Alignment.bottomLeft,
-//   colors: [
-//     Color(0xff0000),
-//     Color(0x00ff00),
-//   ],
-// )
+// [
+//    Color(0xff0000),
+//    Color(0x00ff00),
+// ],
 ui.gradients.background
 
-// LinearGradient(
-//   begin: Alignment(0.2, 0.4),
-//   end: Alignment(0.6, 0.8),
-//   colors: [
-//     Color(0xdd0000),
-//     Color(0x00dd00),
-//     Color(0x0000dd),
-//   ],
-// )
+// [
+//   Color(0xdd0000),
+//   Color(0x00dd00),
+//   Color(0x0000dd),
+// ],
 ui.gradients.scene
+```
+
+### alignment
+_value type: Alignment_
+
+The value of an element with the [`alignment`](#alignment) type is a `Alignment` specified with one of the following patterns:
+
+```
+"<alignment>"
+```
+```
+"<begin_x> <begin_y>"
+```
+
+For example, for the `alignment` [module](#modules) with the file `assets/alignment/alignments.json`:
+
+```json
+{
+    "start": "top_right",
+    "end": "0.2 0.4"
+}
+```
+The result of the following calls will be:
+```dart 
+// Alignment.topRight
+ui.alignments.start
+
+// Alignment(0.2, 0.4)
+ui.alignments.end
 ```
 
 ### number
@@ -953,7 +973,6 @@ themes:
   - light
   - dark
 base_theme: base
-class_type: theme_extension
 dart_line_length: 100
 class_name: UI
 field_name: ui
@@ -1004,127 +1023,6 @@ Specifies the list of [themes](#themes) for [modules](#modules).
 _default: `base`_
 
 Specifies the the name of the base [theme](#themes) for [modules](#modules), applied to elements that do not have a theme specified
-
-#### class_type
-_default: `theme_extension` (will be changed to `getter`)_
-
-Specifies the type of theme classes. Possible values: 
-- `theme_extension` \
-  Classes extends from ThemeExtension, override the `copyWith` and the `lerp` methods, and can be integrated into `ThemeData`.
-
-  ```dart
-  class Example extends ThemeExtension<Example>{
-    final ElementType element1;
-    final ElementType element2;
-    //...
-
-    const Example({
-      //...
-    });
-
-    @override
-    UIFontsManropeLargeTitle copyWith({
-      //...
-    }){
-      //...
-    }
-
-    @override
-    Example lerp(ThemeExtension<Example>? other, double t){
-      //...
-    }
-
-    static final Example theme1 = Example(
-      element1: <theme1 value>
-      element2: <theme1 value>
-      //...
-    );
-    static final Example theme2 = Example(
-      element1: <theme2 value>
-      element2: <theme2 value>
-      //...
-    );
-  }
-  ```
-- `interface` \
-  A lightweight version where all fields are turned into getters and determined through interface inheritance.
-  > [!NOTE]  
-  > It is recommended to use when the features of ThemeExtension are not needed and only the structure of theme classes is required. You can integrate this `UI` class into a custom theme holder.
-
-  ```dart
-  abstract class Example {
-    ElementType get element1;
-    ElementType get element2;
-    //...
-  
-    static const theme1 = _ExampleTheme1Impl();
-    static const theme2 = _ExampleTheme2Impl();
-  }
-
-  class _ExampleTheme1Impl implements Example {
-    const _ExampleTheme1Impl();
-
-    @override
-    ElementType get element1 => <theme1 value>;
-    @override
-    ElementType get element2 => <theme1 value>;
-    //...
-  }
-
-  class _ExampleTheme2Impl implements Example {
-    const _ExampleTheme2Impl();
-
-    @override
-    ElementType get element1 => <theme2 value>;
-    @override
-    ElementType get element2 => <theme2 value>;
-    //...
-  }
-  ```
-- `getter` \
-  Fields are placed in the class as a flat structure. The class extends `ThemeExtension`, overrides `copyWith` and `lerp` methods; nesting is handled by a structure of simple getter classes.
-
-  ```dart
-
-  class Example {
-    final MainExample _mainExample;
-
-    ElementType1 get element1 => _mainExample._example._element1;
-    ElementType2 get element2 => ElementType2(_mainExample);
-    //...
-
-    Example(this._mainExample);
-  }
-
-  class $Example extends ThemeExtension<$Example>{
-    final ElementType1 _element1;
-    final ElementType2 _element2;
-    //...
-  }
-
-  class MainExample extends ThemeExtension<MainExample> {
-    final $Example _example;
-    //...
-
-    Example get example => Example(this);
-    //...
-    const UI({
-      required $Example example,
-      //...
-    }) : _example = example,
-         //...
-         ;
-
-    //... lerp
-      
-    //... copyWith
-    
-    static final MainExample theme1 = MainExample(
-      example: $Example.theme1,
-      //...
-    );
-  }
-  ```
 
 #### dart_line_length
 _default: `100`_
@@ -1233,7 +1131,7 @@ Specifies the type of the [token](#tokens) class. Possible values:
 #### field_name
 _default: `value`_
 
-Specifies the name of the field used to get the value from the [enum token](#class_type-1).
+Specifies the name of the field used to get the value from the [enum token](#class_type).
 
 #### use_package
 _default: `false`_
@@ -1288,7 +1186,7 @@ Possible values:
 - `null` \
   [Token](#tokens) class for [module](#modules) will not be created.
 - `static` or `enum` \
-  Similar to [tokens](#class_type-1)
+  Similar to [tokens](#class_type)
 
 #### token_class_name 
 _default: `<module_name in PascalCase>Token`_

@@ -1,0 +1,14 @@
+{
+    "lorem": {
+        "ipsum": {
+            "dark": "top_left",
+            "light": "0.11 0.12"
+        },
+        "sed": "center"
+    },
+    "tempor": {
+        "dark": "0.31 0.32",
+        "light": "top_right"
+    },
+    "ut": "0.41 0.42"
+}

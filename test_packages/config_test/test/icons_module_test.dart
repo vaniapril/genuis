@@ -10,10 +10,6 @@ void main() {
     final UITestIconsModuleTestPostfixTest iconsModule = uiTest.iconsModuleTest;
     final UITestIconsModuleTestEiusmodPostfixTest iconsModuleEiusmod = iconsModule.eiusmod;
 
-    expect(iconsModule.aliqua, ColorClassNameTest.lightTest(TokenModuleClassNameTest.aliqua));
-    expect(iconsModuleEiusmod.dolore, ColorClassNameTest.lightTest(TokenModuleClassNameTest.eiusmodDolore));
-    expect(iconsModuleEiusmod.tempor, ColorClassNameTest.lightTest(TokenModuleClassNameTest.eiusmodTemporLightTest));
-
     expect(iconsModule.aliqua.valueTest, TokenModuleClassNameTest.aliqua);
     expect(iconsModuleEiusmod.dolore.valueTest, TokenModuleClassNameTest.eiusmodDolore);
     expect(iconsModuleEiusmod.tempor.valueTest, TokenModuleClassNameTest.eiusmodTemporLightTest);
@@ -28,10 +24,6 @@ void main() {
 
     final UITestIconsModuleTestPostfixTest iconsModule = uiTest.iconsModuleTest;
     final UITestIconsModuleTestEiusmodPostfixTest iconsModuleEiusmod = iconsModule.eiusmod;
-
-    expect(iconsModule.aliqua, ColorClassNameTest.darkTest(TokenModuleClassNameTest.aliqua));
-    expect(iconsModuleEiusmod.dolore, ColorClassNameTest.darkTest(TokenModuleClassNameTest.eiusmodDolore));
-    expect(iconsModuleEiusmod.tempor, ColorClassNameTest.darkTest(TokenModuleClassNameTest.eiusmodTemporDarkTest));
 
     expect(iconsModule.aliqua.valueTest, TokenModuleClassNameTest.aliqua);
     expect(iconsModuleEiusmod.dolore.valueTest, TokenModuleClassNameTest.eiusmodDolore);

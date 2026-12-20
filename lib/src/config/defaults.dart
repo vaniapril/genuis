@@ -1,5 +1,4 @@
 import 'package:genuis/src/config/types/element_type.dart';
-import 'package:genuis/src/config/types/genuis_class_type.dart';
 import 'package:genuis/src/config/types/token_class_type.dart';
 import 'package:genuis/src/utils/string_extension.dart';
 
@@ -11,7 +10,6 @@ abstract class Defaults {
   static const assetsPath = 'assets/';
   static const outputPath = 'lib/ui/';
   static const themes = ['light', 'dark'];
-  static const classType = GenuisClassType.getter;
   static const fromJsonMethod = true;
   static const dartLineLength = 100;
   static const className = 'UI';
