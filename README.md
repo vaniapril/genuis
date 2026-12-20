@@ -513,6 +513,7 @@ The following types of modules and tokens are supported:
 - [font](#font)
 - [shadow](#shadow)
 - [gradient](#gradient)
+- [alignment](#alignment)
 - [number](#number)
 - [blur](#number)
 - [string](#string)
@@ -690,6 +691,35 @@ ui.gradients.background
 //   Color(0x0000dd),
 // ],
 ui.gradients.scene
+```
+
+### alignment
+_value type: Alignment_
+
+The value of an element with the [`alignment`](#alignment) type is a `Alignment` specified with one of the following patterns:
+
+```
+"<alignment>"
+```
+```
+"<begin_x> <begin_y>"
+```
+
+For example, for the `alignment` [module](#modules) with the file `assets/alignment/alignments.json`:
+
+```json
+{
+    "start": "top_right",
+    "end": "0.2 0.4"
+}
+```
+The result of the following calls will be:
+```dart 
+// Alignment.topRight
+ui.alignments.start
+
+// Alignment(0.2, 0.4)
+ui.alignments.end
 ```
 
 ### number
