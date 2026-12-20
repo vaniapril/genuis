@@ -253,63 +253,47 @@ final testFont13Color04 = testFont13.copyWith(color: testColor04);
 final testFont13Color13 = testFont13.copyWith(color: testColor13);
 final testFont13Color14 = testFont13.copyWith(color: testColor14);
 
+// Alignments
+const testAlignment01 = Alignment.topLeft;
+const testAlignment02 = Alignment(0.11, 0.12);
+const testAlignment03 = Alignment.center;
+const testAlignment04 = Alignment(0.31, 0.32);
+const testAlignment05 = Alignment.topRight;
+const testAlignment06 = Alignment(0.41, 0.42);
+
 // Gradients
-const testGradient01 = LinearGradient(
-  begin: Alignment.topLeft,
-  end: Alignment.bottomRight,
-  colors: [
-    testColor01,
-    testColor02,
-  ],
-);
-const testGradient02 = LinearGradient(
-  begin: Alignment(0.11, 0.12),
-  end: Alignment(0.13, 0.14),
-  colors: [
-    testColor03,
-    testColor04,
-    testColor05,
-  ],
-);
-const testGradient03 = LinearGradient(
-  begin: Alignment.center,
-  end: Alignment(0.21, 0.22),
-  colors: [
-    testColor06,
-    testColor07,
-    testColor08,
-    testColor09,
-    testColor10,
-  ],
-);
-const testGradient04 = LinearGradient(
-  begin: Alignment(0.31, 0.32),
-  end: Alignment(0.33, 0.34),
-  colors: [
-    testColor11,
-    testColor12,
-    testColor13,
-  ],
-);
-const testGradient05 = LinearGradient(
-  begin: Alignment.topRight,
-  end: Alignment.bottomLeft,
-  colors: [
-    testColor14,
-    testColor15,
-  ],
-);
-const testGradient06 = LinearGradient(
-  begin: Alignment(0.41, 0.42),
-  end: Alignment.center,
-  colors: [
-    testColor16,
-    testColor17,
-    testColor18,
-    testColor19,
-    testColor20,
-  ],
-);
+const testGradient01 = [
+  testColor01,
+  testColor02,
+];
+const testGradient02 = [
+  testColor03,
+  testColor04,
+  testColor05,
+];
+const testGradient03 = [
+  testColor06,
+  testColor07,
+  testColor08,
+  testColor09,
+  testColor10,
+];
+const testGradient04 = [
+  testColor11,
+  testColor12,
+  testColor13,
+];
+const testGradient05 = [
+  testColor14,
+  testColor15,
+];
+const testGradient06 = [
+  testColor16,
+  testColor17,
+  testColor18,
+  testColor19,
+  testColor20,
+];
 
 // Icons
 const testIcon01 = "assets/icons/lorem/ipsum/dolor/amet.svg";

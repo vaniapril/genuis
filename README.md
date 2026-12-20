@@ -42,7 +42,9 @@ class MyWidget extends StatelessWidget {
         // Gradient
         DecoratedBox(
           decoration: BoxDecoration(
-            gradient: ui.gradients.background,
+            gradient: LinearGradient(
+              colors: ui.gradients.background,
+            ),
           ),
         ),
         // Blur
@@ -658,45 +660,35 @@ ui.shadows.banner
 ```
 
 ### gradient
-_value type: LinearGradient_
+_value type: List<Color>_
 
-The value of an element with the [`gradient`](#gradient) type is a `LinearGradient` specified with one of the following patterns:
+The value of an element with the [`gradient`](#gradient) type is a `List<Color>` specified with one of the following patterns:
 
 ```
-"<begin_alignment> <end_alignment> <list of colors>"
+"<list of colors>"
 ```
-```
-"<begin_x> <begin_y> <end_x> <end_y> <list of colors>"
-```
+
 For example, for the `gradients` [module](#modules) with the file `assets/gradients/gradients.json`:
 
 ```json
 {
-    "background": "top_right bottom_left #FF0000 #00FF00",
-    "scene": "0.2 0.4 0.6 0.8 #DD0000 #00DD00 #0000DD"
+    "background": "#FF0000 #00FF00",
+    "scene": "#DD0000 #00DD00 #0000DD"
 }
 ```
 The result of the following calls will be:
 ```dart 
-// LinearGradient(
-//   begin: Alignment.topRight,
-//   end: Alignment.bottomLeft,
-//   colors: [
-//     Color(0xff0000),
-//     Color(0x00ff00),
-//   ],
-// )
+// [
+//    Color(0xff0000),
+//    Color(0x00ff00),
+// ],
 ui.gradients.background
 
-// LinearGradient(
-//   begin: Alignment(0.2, 0.4),
-//   end: Alignment(0.6, 0.8),
-//   colors: [
-//     Color(0xdd0000),
-//     Color(0x00dd00),
-//     Color(0x0000dd),
-//   ],
-// )
+// [
+//   Color(0xdd0000),
+//   Color(0x00dd00),
+//   Color(0x0000dd),
+// ],
 ui.gradients.scene
 ```
 

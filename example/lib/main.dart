@@ -56,7 +56,9 @@ class MyWidget extends StatelessWidget {
         // Gradient
         DecoratedBox(
           decoration: BoxDecoration(
-            gradient: ui.gradients.background,
+            gradient: LinearGradient(
+              colors: ui.gradients.background,
+            ),
           ),
         ),
         // Blur

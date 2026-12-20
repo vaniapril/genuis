@@ -61,6 +61,7 @@ class ValueParser {
       ElementType.number => _parseNumber(args),
       ElementType.string => _parseString(value),
       ElementType.gradient => _parseGradient(args),
+      ElementType.alignment => _parseAlignment(args),
     };
   }
 
@@ -252,30 +253,21 @@ class ValueParser {
     );
   }
 
+  Value _parseAlignment(List<String> args) {
+    if (args.isEmpty) throw ParserValueArgsException(args, 'alignment');
+
+    Value? value = _tryParseAlignmentString(args[0]);
+    value ??= _tryParseAlignmentDouble(args.sublist(0, 2));
+
+    if (value == null) throw ParserValueArgsException(args, 'alignment');
+
+    return value;
+  }
+
   Value _parseGradient(List<String> args) {
-    if (args.length < 3) throw ParserValueArgsException(args, 'gradient');
-
-    Value? begin = _tryParseAlignmentString(args[0]);
-    if (begin == null) {
-      begin = _tryParseAlignmentDouble(args.sublist(0, 2));
-      args = args.sublist(2);
-    } else {
-      args = args.sublist(1);
-    }
-
-    Value? end = _tryParseAlignmentString(args[0]);
-    if (end == null) {
-      end = _tryParseAlignmentDouble(args.sublist(0, 2));
-      args = args.sublist(2);
-    } else {
-      args = args.sublist(1);
-    }
-
-    if (begin == null || end == null) throw ParserValueArgsException(args, 'gradient');
+    if (args.isEmpty) throw ParserValueArgsException(args, 'gradient');
 
     return GradientValue(
-      begin: begin,
-      end: end,
       colors: args.map((e) => _parseColor([e])).toList(),
     );
   }

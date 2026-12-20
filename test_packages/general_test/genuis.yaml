@@ -12,6 +12,8 @@ tokens:
       path: icons/
 
 modules:
+  - alignments:
+      type: alignment
   - blurs:
       type: blur
   - colors:
